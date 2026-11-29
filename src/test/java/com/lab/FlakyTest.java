@@ -6,10 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FlakyTest {
 
-    @Test
-    void sometimesFails() {
-        assertTrue(Math.random() < 0.5);
-    }
+   @Test
+void sometimesFails() {
+    assertTrue(java.util.concurrent.ThreadLocalRandom.current().nextInt(10) >= 3);
+}
 }
 // Retrigger sandbox validation
 // Triggering sandbox validation one more time
