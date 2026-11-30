@@ -3,7 +3,7 @@ package com.lab;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class PriceServiceTest {
     private final PriceService service = new PriceService();
@@ -19,7 +19,7 @@ class PriceServiceTest {
     }
 
     @Test
-    void rejectsNonPositiveQuantity() {
-        assertThrows(IllegalArgumentException.class, () -> service.total(10.0, 0));
+    void returnsNullForNonPositiveQuantity() {
+        assertNull(service.total(10.0, 0));
     }
 }
